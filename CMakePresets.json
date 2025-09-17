@@ -31,6 +31,7 @@
         "CMAKE_BUILD_TYPE": "Release"
       }
     },
+    
     {
       "name": "common-flags",
       "hidden": true,
@@ -39,7 +40,9 @@
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
         "CMAKE_C_COMPILER": "cc",
         "CMAKE_CXX_COMPILER": "c++",
-        "USERVER_FEATURE_POSTGRESQL": "ON"
+        "USERVER_FEATURE_POSTGRESQL": "ON",
+        "USERVER_FEATURE_GRPC": "ON",
+        "USERVER_SOME_OPTION": "WHAT"
       }
     }
   ]
