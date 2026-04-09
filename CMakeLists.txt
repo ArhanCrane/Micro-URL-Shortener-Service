@@ -17,19 +17,21 @@ userver_setup_environment()
 add_library(${PROJECT_NAME}_objs OBJECT
     #to_do_list_files/crud_operation.hpp
     #TCP/tcp_controller.cpp
-    TCP/tcp_controller.hpp
+    #TCP/tcp_controller.hpp
+    source_files/say_hello.cpp
+    source_files/say_hello.hpp
 )
 target_link_libraries(${PROJECT_NAME}_objs PUBLIC userver::postgresql)
 
 
 # The Service
-add_executable(${PROJECT_NAME} TCP/main.cpp)
+add_executable(${PROJECT_NAME} source_files/main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_objs)
 
 
 # Unit Tests
 add_executable(${PROJECT_NAME}_unittest
-    TCP/hello_test.cpp
+    source_files/hello_test.cpp
 )
 target_link_libraries(${PROJECT_NAME}_unittest PRIVATE ${PROJECT_NAME}_objs userver::utest)
 add_google_tests(${PROJECT_NAME}_unittest)
@@ -37,8 +39,8 @@ add_google_tests(${PROJECT_NAME}_unittest)
 
 # Benchmarks
 add_executable(${PROJECT_NAME}_benchmark
-    TCP/hello_benchmark.cpp
-)
+    source_files/hello_benchmark.cpp)
+    
 target_link_libraries(${PROJECT_NAME}_benchmark PRIVATE ${PROJECT_NAME}_objs userver::ubench)
 add_google_benchmark_tests(${PROJECT_NAME}_benchmark)
 
