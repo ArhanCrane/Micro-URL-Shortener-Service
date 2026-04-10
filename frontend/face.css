@@ -1,0 +1,41 @@
+#link {
+    text-align: left;
+    justify-self: center; 
+
+    display: grid;
+    grid-template-rows: 1fr, 1fr, 1fr;
+    grid-template-columns: 1fr, 1fr, 1fr;
+    
+    border-radius: 25px;
+    outline: none;
+    border-color: aqua;
+}
+
+#link:focus {
+    border-color: red;
+}
+
+[type="button"] {
+    text-align: center;
+    justify-self: center; 
+
+    display: grid;
+    grid-template-rows: 1fr, 1fr, 1fr;
+    grid-template-columns: 1fr, 1fr, 1fr;
+    
+    outline: none;
+    width: 170px;
+    height: 20px;
+    border-radius: 25px; /* Creates a pill shape */
+    background-color: #baff39;
+    color: black;
+    border-color: #baff39;
+
+    
+    
+    transform: translate(0px, 5px);
+}
+
+[type="button"]:hover {
+    border-color: red;
+}
