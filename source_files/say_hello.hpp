@@ -3,6 +3,8 @@
 #include <string>
 #include <string_view>
 
+#include <userver/formats/json.hpp>
+
 namespace samples::hello {
-    std::string SayHelloTo(std::string_view name);
+    userver::formats::json::Value SayHelloTo(std::string_view name);
 }
