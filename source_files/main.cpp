@@ -14,15 +14,40 @@ namespace samples::hello {
             static constexpr std::string_view kName = "handler-hello-sample";
 
             //Dunno what's the point, but better to leave it
+
             using HttpHandlerJsonBase::HttpHandlerJsonBase;
 
             //A function from handlers::HttpHandlerJsonBase 
             // which returns json file as a request
             userver::formats::json::Value HandleRequestJsonThrow(
-                  const userver::server::http::HttpRequest&
+                  const userver::server::http::HttpRequest& request
                 , const userver::formats::json::Value& json
                 , userver::server::request::RequestContext&
             ) const override {
+
+                /*                auto& response = request.GetHttpResponse();
+                response.SetHeader(
+                      static_cast<std::string_view>("Access-Control-Allow-Origin")
+                    , static_cast<std::string>("*")
+                );
+
+                if (request.GetMethod() == userver::server::http::HttpMethod::kOptions) {
+                    response.SetHeader(
+                      static_cast<std::string_view>("Access-Control-Allow-Methods")
+                    , static_cast<std::string>("GET, POST, OPTIONS")
+                    );
+
+                    response.SetHeader(
+                          static_cast<std::string_view>("Access-Control-Allow-Headers")
+                        , static_cast<std::string>("Content-Type, Authorization")
+                    );
+
+                    response.SetStatus(userver::server::http::HttpStatus::kNoContent);
+
+                    return {};
+                }*/
+
+
                 // pretty way of creating json
                 userver::formats::json::ValueBuilder builder;
                 builder["status"] = "ok";
@@ -33,20 +58,13 @@ namespace samples::hello {
                 }
 
                 auto name = json["name"].As<std::string>();
-                auto age = json["age"].As<int>();
+                auto age = json["age"].As<std::string>();
 
                 std::cout << name << " " << age << "\n";
             }
 
     };
 }
-
-/*
-
-Need to solve a problem with CORS (Cross-Origin Resource Sharing)
-
-
-*/
 
 int main(int argc, char* argv[]) {
     auto component_list = userver::components::MinimalServerComponentList()

@@ -9,4 +9,6 @@ const options = {
     },
     body: JSON.stringify(newUser)
 }
-fetch('http://localhost:36675/hello', options);
+fetch('http://localhost:8080/hello', options)
+.then(response => response.json())
+.then(data => console.log(data));

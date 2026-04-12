@@ -1,0 +1,1 @@
+1. Need to solve a problem with CORS (Cross-Origin Resource Sharing)

@@ -38,7 +38,7 @@ components_manager:
 
         handler-hello-sample:
             path: /hello
-            method: GET,POST
+            method: GET,POST,OPTIONS
 
         #postgres-db-1: #database name
         #    dbconnection: $dbconnection
